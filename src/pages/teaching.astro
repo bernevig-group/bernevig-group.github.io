@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import { courses } from "../data/teaching";
+import { u } from "../lib/url";
+
+const nn = (i: number) => String(i + 1).padStart(2, "0");
+---
+<Base title="Teaching" description="Weekly lecture notes and solved problems for graduate quantum mechanics and statistical mechanics by B. Andrei Bernevig.">
+  <h1>Teaching</h1>
+  <p class="lead-note">
+    Course notes by B. Andrei Bernevig for two graduate courses. Each weekly packet holds two lectures, in-class
+    problems and homework problems, every problem followed by its complete solution. The problems are taken from past
+    Princeton physics preliminary examinations.
+  </p>
+  <nav class="course-jump" aria-label="Courses">
+    {courses.map((c) => <a href={`#${c.code}`}>{c.number} · {c.title}</a>)}
+  </nav>
+
+  {courses.map((c) => (
+    <section class="course" id={c.code}>
+      <div class="course-head">
+        <div>
+          <div class="course-num">{c.number}</div>
+          <h2>{c.title}</h2>
+          <p>{c.text}</p>
+        </div>
+        <a class="course-zip" href={u(`teaching/${c.code}-all-weeks.zip`)} download>
+          All 13 weeks<small>ZIP, {c.zipMB} MB</small>
+        </a>
+      </div>
+      <ol class="weeks">
+        {c.weeks.map((w, i) => (
+          <li>
+            <a class="week" href={u(`teaching/${c.code}-week${nn(i)}.pdf`)}>
+              <span class="wk">Week {i + 1}</span>
+              <span class="lec"><b>Lecture {2 * i + 1}</b>{w.lectures[0]}</span>
+              <span class="lec"><b>Lecture {2 * i + 2}</b>{w.lectures[1]}</span>
+              <span class="pdf">PDF, {w.pages} pages</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</Base>

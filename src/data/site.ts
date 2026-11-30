@@ -30,6 +30,7 @@ export const nav = [
   { href: "/people", label: "People" },
   { href: "/news", label: "News" },
   { href: "/talks", label: "Talks & Lectures" },
+  { href: "/teaching", label: "Teaching" },
   { href: "/resources", label: "Resources" },
   { href: "/contact", label: "Contact" },
 ];

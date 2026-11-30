@@ -175,6 +175,34 @@ table.alumni th { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
 .series ul { margin: 0.4em 0 0; padding-left: 1.1em; font-size: 0.95rem; }
 .series li { margin-bottom: 0.15em; }
 
+/* ---------- teaching ---------- */
+.lead-note { font-size: 1.05rem; max-width: 62em; }
+.course-jump { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 8px; font-size: 0.95rem; }
+.course { margin-top: 34px; }
+.course-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; margin-bottom: 20px; }
+.course-head h2 { margin: 0 0 0.35em; border: 0; padding: 0; font-size: 1.7rem; }
+.course-head p { margin: 0; max-width: 52em; color: #333; }
+.course-num { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.course-zip {
+  flex: none; display: block; text-align: center; text-decoration: none; font-weight: 600;
+  border: 1px solid var(--ink); padding: 8px 16px; color: var(--ink); background: #fff;
+}
+.course-zip small { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+.course-zip:hover { background: var(--ink); color: #fff; }
+.course-zip:hover small { color: #d8d8d8; }
+ol.weeks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.week {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box;
+  padding: 12px 14px 10px; border: 1px solid var(--rule); border-top: 3px solid var(--accent);
+  background: #fff; color: var(--ink); text-decoration: none; line-height: 1.35;
+}
+.week:hover { background: var(--wash); color: var(--ink); }
+.week .wk { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
+.week .lec { font-size: 0.9rem; }
+.week .lec b { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.week .pdf { margin-top: auto; padding-top: 4px; font-size: 0.82rem; color: var(--link); }
+.week:hover .pdf { color: var(--link-hover); text-decoration: underline; }
+
 /* ---------- simple two-column info blocks ---------- */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
 .resource { margin-bottom: 1.6em; }
@@ -201,6 +229,7 @@ address { font-style: normal; line-height: 1.5; }
   nav.main li:first-child a { padding-left: 10px; }
   .intro, .two, .pi { grid-template-columns: 1fr; gap: 20px; }
   .cards { grid-template-columns: 1fr; }
+  .course-head { flex-direction: column; align-items: flex-start; }
   footer.site .cols { grid-template-columns: 1fr; }
   table.alumni td:nth-child(2), table.alumni th:nth-child(2) { display: none; }
   .series .row { grid-template-columns: 120px 1fr; gap: 14px; }
