@@ -28,10 +28,10 @@ npm run dev        # http://localhost:4321
 
 ## Deploy
 
-The site is meant to live at `bernevig.princeton.edu`. Two ways to get it there:
+The site is meant to live at `bernevig.lab.princeton.edu`. Two ways to get it there:
 
 - GitHub Pages: push to `main` with Pages enabled (Settings → Pages → Source: GitHub Actions), set the
-  custom domain to `bernevig.princeton.edu`, and ask Princeton OIT for a DNS CNAME record pointing
+  custom domain to `bernevig.lab.princeton.edu`, and ask Princeton OIT for a DNS CNAME record pointing
   that name at `<github-user-or-org>.github.io`. The workflow in `.github/workflows/deploy.yml` then
   rebuilds the site on every push and every Monday.
 - Princeton hosting: `npm run build` writes plain HTML to `dist/`, which any web server can serve as is.
